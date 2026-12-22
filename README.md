@@ -27,6 +27,14 @@ Both rule sets build upon the excellent `@PhpCsFixer` rule set (which includes `
 
 ### Installation
 
+Install PHP-CS-Fixer and the rule sets with Composer:
+
+```bash
+composer require --dev friendsofphp/php-cs-fixer iwf-web/php-coding-standard
+```
+
+Composer refuses PHP-CS-Fixer versions older than 3.88. If you run PHP-CS-Fixer as a PHAR instead (for example through PHIVE), install only the rule sets with Composer and make sure the PHAR is 3.88 or newer:
+
 ```bash
 composer require --dev iwf-web/php-coding-standard
 ```
