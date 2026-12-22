@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.2](https://github.com/iwf-web/php-coding-standard/compare/1.1.1...1.1.2) (2026-12-22)
+
+
+### 🐛 Bug Fixes
+
+* refuse php-cs-fixer versions older than 3.88 ([95bf2ba](https://github.com/iwf-web/php-coding-standard/commit/95bf2bac473460da9d63c7331349370050915115))
+
+
+### 📚 Documentation
+
+* describe introducing the rule sets step by step ([53195ca](https://github.com/iwf-web/php-coding-standard/commit/53195ca08124da54cba2a47bcbb0b9731e7d821c))
+
 ## [1.1.1](https://github.com/iwf-web/php-coding-standard/compare/1.1.0...1.1.1) (2026-06-25)
 
 
