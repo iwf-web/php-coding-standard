@@ -81,6 +81,36 @@ vendor/bin/php-cs-fixer fix --dry-run --diff
 vendor/bin/php-cs-fixer fix
 ```
 
+### Introducing the rule sets into an existing project
+
+On an existing code base, apply the rule sets in three steps and commit each one on its own. Each diff then contains one kind of change and is easier to review.
+
+1. **Without risky rules.** These only change formatting and cannot change behaviour. Leave out `setRiskyAllowed()` and the risky rule set:
+
+   ```php
+   ->setRules([
+       '@IWFWeb/standard' => true,
+   ])
+   ```
+
+2. **Risky rules, except the two strictness rules.** `strict_param` (e.g. passes `true` as the strict argument of `in_array()`) and `strict_comparison` (turns `==` into `===`) change how comparisons behave, so they wait for their own step:
+
+   ```php
+   ->setRiskyAllowed(true)
+   ->setRules([
+       '@IWFWeb/standard' => true,
+       '@IWFWeb/standard:risky' => true,
+       'strict_param' => false,
+       'strict_comparison' => false,
+   ])
+   ```
+
+3. **All rules.** Remove the two exceptions and review every changed comparison. Where a loose comparison is intended, keep it by ignoring the rule for that file: an ignore comment at the top or the bottom of the file, naming the rule and the reason (PHP-CS-Fixer 3.92 or newer). It applies to the whole file, so the file's other comparisons stay loose too:
+
+   ```php
+   // @php-cs-fixer-ignore strict_comparison the id may arrive as a string
+   ```
+
 ## Rule Customizations
 
 ### @IWFWeb/standard
